@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano Alimentar - Tiago Braga</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active { background-color: white; color: #2563eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .tab-inactive { color: #64748b; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 pb-12">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-3xl mx-auto px-4 py-6">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Tiago "Monstro" Braga</h1>
+                    <p class="text-slate-500 text-sm font-medium">Recuperação Pós-Cirúrgica</p>
+                </div>
+                <div class="bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                    1.868 Kcal
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-4 gap-2">
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 flex flex-col items-center">
+                    <span class="text-[10px] uppercase text-slate-400 font-bold text-center leading-tight">Calorias</span>
+                    <span class="text-sm font-bold">1.868<span class="text-[10px] font-normal ml-0.5">kcal</span></span>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 flex flex-col items-center">
+                    <span class="text-[10px] uppercase text-slate-400 font-bold text-center leading-tight">Proteína</span>
+                    <span class="text-sm font-bold">137<span class="text-[10px] font-normal ml-0.5">g</span></span>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 flex flex-col items-center">
+                    <span class="text-[10px] uppercase text-slate-400 font-bold text-center leading-tight">Carbo</span>
+                    <span class="text-sm font-bold">265<span class="text-[10px] font-normal ml-0.5">g</span></span>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 flex flex-col items-center">
+                    <span class="text-[10px] uppercase text-slate-400 font-bold text-center leading-tight">Gordura</span>
+                    <span class="text-sm font-bold">31<span class="text-[10px] font-normal ml-0.5">g</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 mt-6">
+        <!-- Navigation Tabs -->
+        <div class="flex p-1 bg-slate-200 rounded-2xl mb-8">
+            <button id="btn-fase1" onclick="switchTab('fase1')" class="flex-1 py-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 tab-active">
+                ❄️ 1º Dia
+            </button>
+            <button id="btn-fase2" onclick="switchTab('fase2')" class="flex-1 py-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 tab-inactive">
+                🥣 2º ao 7º Dia
+            </button>
+        </div>
+
+        <!-- Phase Info -->
+        <div id="info-fase1" class="bg-blue-600 text-white p-5 rounded-3xl mb-8 shadow-lg shadow-blue-200 flex items-start gap-4">
+            <div class="p-3 bg-white/20 rounded-2xl">❄️</div>
+            <div>
+                <h2 class="font-bold text-lg">Fase 1: Gelado e Líquido</h2>
+                <p class="text-blue-100 text-sm mt-1 leading-relaxed">Consumir apenas alimentos gelados ou frios. Textura totalmente líquida ou pastosa. Ajuda na analgesia e evita sangramentos.</p>
+            </div>
+        </div>
+
+        <div id="info-fase2" class="bg-emerald-600 text-white p-5 rounded-3xl mb-8 shadow-lg shadow-emerald-200 hidden flex items-start gap-4">
+            <div class="p-3 bg-white/20 rounded-2xl">🥣</div>
+            <div>
+                <h2 class="font-bold text-lg">Fase 2: Pastoso e Morno</h2>
+                <p class="text-emerald-100 text-sm mt-1 leading-relaxed">Consistência de purê, sem pedaços ou grãos. Evite alimentos crocantes. As refeições podem ser mornas (não quentes).</p>
+            </div>
+        </div>
+
+        <!-- Meal List -->
+        <div id="meals-container" class="space-y-4 mb-10">
+            <!-- Meals will be injected here -->
+        </div>
+
+        <!-- Substitutions Section -->
+        <h3 class="text-lg font-bold text-slate-800 mb-4 px-2">Opções Práticas (Substituições)</h3>
+        <div id="subs-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12 text-center sm:text-left">
+            <!-- Substitutions injected here -->
+        </div>
+
+        <!-- Prohibited Section -->
+        <div class="bg-rose-50 border border-rose-100 p-6 rounded-[2rem] flex flex-col items-center text-center">
+            <div class="w-12 h-12 bg-rose-500 rounded-full flex items-center justify-center mb-4 text-white">
+                ⚠️
+            </div>
+            <h3 class="text-rose-900 font-bold mb-2 uppercase tracking-wide text-sm">Atenção Crítica</h3>
+            <ul class="text-rose-800/80 text-sm space-y-2 font-medium">
+                <li>🚫 Proibido Grãos inteiros, sementes e crocantes</li>
+                <li>🚫 Sem canudos (se for cirurgia bucal)</li>
+                <li>🚫 Evite alimentos muito quentes</li>
+                <li>💧 Mantenha-se hidratado constantemente</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="text-center text-slate-400 text-xs mt-12 mb-8 px-4 leading-relaxed">
+        <p>Desenvolvido para acompanhamento clínico • Tiago "Monstro" Braga</p>
+        <p class="mt-1">Macros e adaptações baseadas no Plano V05.</p>
+    </footer>
+
+    <script>
+        const fase1 = [
+            { time: '08:00', type: 'Café da Manhã', original: 'Pão, Ricota, Leite, Sucrilhos e Whey', adaptation: 'Vitamina Proteica: Leite Desnatado (150g), Whey (30g) e Banana (150g). Bater com muito gelo.', icon: '☕' },
+            { time: '10:30', type: 'Lanche da Manhã', original: 'Banana e Whey', adaptation: 'Sorbet de Banana: Banana (90g) congelada e batida com Whey (20g) até virar um creme gelado.', icon: '☀️' },
+            { time: '13:30', type: 'Almoço', original: 'Arroz, Feijão, Frango e Salada', adaptation: 'Trio de Cremes: Mousse de Frango (100g frango + 30g requeijão), Purê de Batata (200g) e Caldo de Feijão coado (100g). Tudo Gelado.', icon: '🍽️' },
+            { time: '17:30', type: 'Lanche da Tarde', original: 'Pão, Doce de Leite e Banana', adaptation: 'Smoothie de Doce de Leite: Banana (60g), Doce de Leite (30g) e um pouco de leite desnatado gelado.', icon: '🌇' },
+            { time: '22:00', type: 'Jantar', original: 'Arroz, Feijão, Frango e Fruta', adaptation: 'Purê Salgado Frio: Similar ao almoço. Sobremesa: Suco de Maçã ou Laranja (200ml) coado e gelado.', icon: '🌙' }
+        ];
+
+        const fase2 = [
+            { time: '08:00', type: 'Café da Manhã', original: 'Pão, Ricota e Whey', adaptation: 'Mingau Cremoso: 60g de farinha de aveia cozida com 150g de Leite Desnatado e 30g de Whey.', icon: '☕' },
+            { time: '10:30', type: 'Lanche da Manhã', original: 'Banana e Whey', adaptation: 'Smoothie de Banana: 90g de Banana batida com 20g de Whey Protein. Textura de Danoninho.', icon: '☀️' },
+            { time: '13:30', type: 'Almoço', original: 'Arroz e Frango', adaptation: 'Escondidinho Pastoso: 250g de Purê cobrindo 100g de frango processado + 100g de caldo de feijão.', icon: '🍽️' },
+            { time: '17:30', type: 'Lanche da Tarde', original: 'Doce de Leite e Banana', adaptation: 'Creme de Doce de Leite: 120g de Banana amassada com 30g de Doce de Leite. Textura de mousse.', icon: '🌇' },
+            { time: '22:00', type: 'Jantar', original: 'Arroz e Peixe', adaptation: 'Aligot de Mandioquinha: 200g de purê com 120g de Tilápia processada e um fio de azeite.', icon: '🌙' }
+        ];
+
+        const substituticoes = {
+            fase1: [
+                { title: 'Açaí Proteico', desc: '150g polpa pura + 15g Whey (Gelado)' },
+                { title: 'Café Gelado', desc: 'Leite desnatado + 50g Doce de Leite + Café' },
+                { title: 'Mousse Grego', desc: '200g Iogurte Grego + 30g Whey + 100g Abacate' }
+            ],
+            fase2: [
+                { title: 'Pudim de Mel', desc: 'Iogurte Grego + 30g Whey + 40g Mel' },
+                { title: 'Curau Proteico', desc: '150g Creme de Milho + 40g Doce de Leite + 15g Whey' },
+                { title: 'Creme de Maçã', desc: '150g Maçã cozida/batida + 20g Whey' }
+            ]
+        };
+
+        function switchTab(fase) {
+            const btn1 = document.getElementById('btn-fase1');
+            const btn2 = document.getElementById('btn-fase2');
+            const info1 = document.getElementById('info-fase1');
+            const info2 = document.getElementById('info-fase2');
+            const mealsContainer = document.getElementById('meals-container');
+            const subsContainer = document.getElementById('subs-container');
+
+            if (fase === 'fase1') {
+                btn1.classList.add('tab-active'); btn1.classList.remove('tab-inactive');
+                btn2.classList.add('tab-inactive'); btn2.classList.remove('tab-active');
+                info1.classList.remove('hidden'); info1.classList.add('flex');
+                info2.classList.add('hidden'); info2.classList.remove('flex');
+                renderMeals(fase1);
+                renderSubs(substituticoes.fase1);
+            } else {
+                btn2.classList.add('tab-active'); btn2.classList.remove('tab-inactive');
+                btn1.classList.add('tab-inactive'); btn1.classList.remove('tab-active');
+                info2.classList.remove('hidden'); info2.classList.add('flex');
+                info1.classList.add('hidden'); info1.classList.remove('flex');
+                renderMeals(fase2);
+                renderSubs(substituticoes.fase2);
+            }
+        }
+
+        function renderMeals(data) {
+            const container = document.getElementById('meals-container');
+            container.innerHTML = data.map(meal => `
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-xl">
+                                ${meal.icon}
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-blue-500 uppercase tracking-widest block">${meal.time}</span>
+                                <h3 class="font-bold text-slate-800">${meal.type}</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-2 bg-slate-50 p-3 rounded-2xl border border-dashed border-slate-200">
+                            <span class="text-slate-300 mt-0.5 text-xs">ℹ️</span>
+                            <p class="text-xs text-slate-500 italic"><span class="font-bold uppercase tracking-tighter mr-1 text-[10px]">Original:</span> ${meal.original}</p>
+                        </div>
+                        <div class="flex items-start gap-2 bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
+                            <span class="text-emerald-500 mt-1">➜</span>
+                            <p class="text-sm font-medium text-slate-700">${meal.adaptation}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSubs(data) {
+            const container = document.getElementById('subs-container');
+            container.innerHTML = data.map(sub => `
+                <div class="bg-white border border-slate-100 p-4 rounded-3xl shadow-sm">
+                    <h4 class="font-bold text-blue-600 text-sm mb-1">${sub.title}</h4>
+                    <p class="text-xs text-slate-500 leading-tight">${sub.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // Initial render
+        window.onload = () => switchTab('fase1');
+    </script>
+</body>
+</html>
